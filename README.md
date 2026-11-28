@@ -32,10 +32,19 @@ needs about 40 jumper wires, while a programmer needs none.
 | Programmer | Approx. price | Notes |
 |---|---|---|
 | **XGecu T48** | $60–80 | Current go-to. Reads and burns 27C256/27C512. Windows software: Xgpro. |
-| **XGecu TL866II Plus** | ~$50 | Older model, still fine for 27C256. Works on Linux/Mac with the open-source [`minipro`](https://gitlab.com/DavidGriffith/minipro). |
+| **XGecu TL866II Plus** | ~$50 | Older model, still fine for 27C256 if you find one. XGecu lists the T48 as its replacement. Works on Linux/Mac with the open-source [`minipro`](https://gitlab.com/DavidGriffith/minipro). |
 | XGecu T56 | $150+ | Supports more chip types. Not needed here. |
 
-Buy from a seller with good reviews, because cheap clone units exist.
+**Where to buy a T48:** XGecu's own official stores (as listed on
+[xgecu.com's dealer page](http://www.xgecu.com/en/TL866_Dealer.html)):
+- [Amazon – XGecu store](https://www.amazon.com/xgecu)
+- [eBay – XGecu official store](https://www.ebay.com/str/xgecuofficialstore)
+- [AliExpress – XGecu official store](https://xgecu.aliexpress.com/)
+
+27C256 and AT27C256R are on the [T48 supported-chip list](http://www.xgecu.com/MiniPro/T48_List.txt).
+Cheap clone units exist, so buy from one of the stores above. Many T48
+bundles come with a set of socket adapters, but you don't need them for
+28-pin DIP chips.
 
 ### Replacement chips
 - **AT27C256R** (one-time programmable): cheap and reliable for a permanent replacement.
