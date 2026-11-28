@@ -110,14 +110,35 @@ toward the chip. To be sure, use the Nano reader's `probe` command, which
 tries every enable combination.
 
 **5. If the chip is bad: burn a replacement**
-- Order AT27C256R from Mouser or DigiKey. Get 2–3, because they can only be programmed once.
-- Before burning, confirm the cartridge socket takes a 27C256 directly. Some Atari boards need a jumper change for EPROMs, so check the System 1 cartridge schematic or ask on KLOV or Arcade-Museum.
+- Order **AT27C256R-70PU** (see [Parts](#parts) for links). Get 3–4, because they can only be programmed once.
+- This cartridge's OP1/OP2 jumpers select the chip size (256 = 32KB), not mask ROM vs EPROM, so a 27C256 should drop straight into the 403 socket with the jumper left on **256**. To be certain, check that the socket's pin 1 measures about 5V with the board running.
 - Load `136033.403`, then **Program**. Xgpro verifies the chip automatically afterwards.
 - Install it with the machine off, with the notch matching the old chip.
 
 **6. Before you power the board back up**
 - Measure 5V at the board, across a logic chip's power pins, not at the supply. Aim for 5.0–5.1V.
 - The supply was once set to 6.8V. If the self-test error changes or new ones appear, that may have damaged other chips too.
+
+## This cartridge (Marble Madness set 2)
+Findings from photos of the board:
+- All four program chips are original VTI **23256** mask ROMs (1985), in sockets. Upper row: **401** (10K), **403** (20K, beside C42). Lower row: **402** (10K), **404** (20K).
+- **OP1** and **OP2** are 2-pin jumper blocks marked **256 / 128**, which select 32KB or 16KB chips. Both should be on **256** for these chips.
+- **The OP2 jumper (beside the 403) is cracked, chipped and tilted**, with pins showing underneath. OP1 (beside the 401, which passes the self-test) sits flat and intact. A poorly seated OP2 could leave the 403's top address line floating, which would look exactly like a bad chip.
+
+**Try this before replacing the chip** (machine off):
+1. Note which pins the OP2 jumpers are on (they should match OP1), then pull them.
+2. Straighten any bent header pins gently, and fit new 2.54mm jumpers, pressed fully down.
+3. Pull the 403, clean its legs and the socket with contact cleaner, and reseat it with the notch the same way.
+4. Check 5V at the board, then run the self-test. If `ROM at 020000 error U` is gone, the chip was fine.
+
+### Parts
+| Part | What to order | Where |
+|---|---|---|
+| Replacement ROM | **Microchip AT27C256R-70PU** (DIP-28, 70ns, one-time programmable). **-45PU** also works; avoid **-JU** (PLCC, won't fit). Get 3–4. | [Microchip store](https://www.microchip.com/en-us/product/AT27C256R) (about $2.60), [Mouser](https://www.mouser.com/c/?q=AT27C256R-70PU), [DigiKey](https://www.digikey.com/en/products/result?keywords=AT27C256R-70PU) |
+| Jumpers | 2-pin jumpers, **2.54mm (0.1")**. Get 6–8 to redo OP1 and OP2 with spares. | [SparkFun PRT-09044](https://www.sparkfun.com/products/9044) ($0.10 each), or any "2.54mm jumper shunt" pack |
+
+Check the OP2 pins are 2.54mm apart before ordering jumpers (about 5mm across 3 pins).
+The cartridge is already socketed, so no chip socket is needed.
 
 ## Status
 Not yet tested on real hardware. Verify the reader against a known-good chip
