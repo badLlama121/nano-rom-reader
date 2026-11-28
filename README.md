@@ -52,26 +52,57 @@ bundles come with a set of socket adapters, but you don't need them for
 - **Winbond W27C512**: can be wiped electrically in the programmer, which helps while testing. Because it is a 64KB chip, write the 32KB image **twice** (fill both halves) so pin 1 (A15) doesn't matter.
 - Avoid cheap "27C256" chips from marketplace sellers, since many are relabeled pulls. Buy new old stock from a distributor or a reputable seller.
 
-### Reading and checking the chip with a programmer
-1. In Xgpro choose **27C256** (any maker, e.g. AT27C256R) and click **Read**. Save the result as `403_dump.bin`.
-2. Compare it with MAME's file:
-   ```powershell
-   fc.exe /b 403_dump.bin 136033.403
-   ```
-   `FC: no differences encountered` means the chip is good. Otherwise `fc` lists every byte that differs.
-3. As with the Nano reader, read a known-good chip (136033-404) first to make sure the read itself works.
+### T48 checklist: from unboxing to a fixed board
+
+**1. Set it up**
+- Download **Xgpro** only from [xgecu.com/EN/download.html](http://www.xgecu.com/EN/download.html). Third-party copies sometimes contain malware or modified firmware. The installer also installs the USB driver.
+- Plug the T48 in and start Xgpro. If it offers a firmware update, accept it.
+- Run the self test (Tools menu). It checks the socket pins and voltages before you trust any reads.
+
+**2. Get the reference files ready**
+- From your MAME `marble` set, extract `136033.403` and `136033.404`.
+- Check the files aren't corrupted. Compare the SHA1 values from `mame -listroms marble` with:
+  ```powershell
+  Get-FileHash 136033.403 -Algorithm SHA1
+  ```
+
+**3. Test the programmer on the good chip (136033-404)**
+- In Xgpro, select **AT27C256R @DIP28** (or any 27C256 @DIP28).
+- Xgpro shows where the chip sits in the ZIF socket. Follow that picture, because chips usually go at one end of the socket, not centred.
+- **Read**, then save the result as `404_dump.bin`. Compare it with the reference:
+  ```powershell
+  fc.exe /b 404_dump.bin 136033.404
+  ```
+- `FC: no differences encountered` means the T48 reads this kind of chip correctly. Read it twice. If the two reads differ, the programmer isn't reading this chip reliably.
+
+**4. Read the suspect chip (136033-403)**
+
+Do the same thing and compare with `136033.403`. Xgpro can also do it in one
+step: open `136033.403` into its buffer, then press **Verify** with the chip
+in the socket.
+
+| Result | Meaning |
+|---|---|
+| **Exact match** | The chip is good. Look at the cartridge connector, its pins, and the buffer chips instead. Clean the edge connector and reseat the chip. |
+| **Many scattered differences** | The chip is bad. Burn a replacement (step 5). |
+| **All `FF`, or values that change between reads** | The T48 probably can't read this mask ROM. See the caveat below. That isn't proof the chip is bad. |
 
 **Caveat for mask ROMs:** a programmer reads every chip with the standard
 EPROM enable levels (pin 1 high, /CE and /OE low). The 136033-403 is a
 23256-style mask ROM, and some of those use pin 1 or the enables differently.
-If the programmer reads **all FF** or values that change between reads,
-treat that as "could not read", not as proof the chip is bad. The Nano
-reader's `probe` command tests every enable combination, which is the one
-thing it can do that a programmer can't.
+If step 3 worked on the -404 but the -403 reads as junk, that points more
+toward the chip. To be sure, use the Nano reader's `probe` command, which
+tries every enable combination.
 
-Before burning a replacement, also check that the cartridge socket takes a
-27C256 directly. Some Atari boards need a jumper change for EPROMs. Then
-burn `136033.403`, and verify the new chip by reading it back the same way.
+**5. If the chip is bad: burn a replacement**
+- Order AT27C256R from Mouser or DigiKey. Get 2–3, because they can only be programmed once.
+- Before burning, confirm the cartridge socket takes a 27C256 directly. Some Atari boards need a jumper change for EPROMs, so check the System 1 cartridge schematic or ask on KLOV or Arcade-Museum.
+- Load `136033.403`, then **Program**. Xgpro verifies the chip automatically afterwards.
+- Install it with the machine off, with the notch matching the old chip.
+
+**6. Before you power the board back up**
+- Measure 5V at the board, across a logic chip's power pins, not at the supply. Aim for 5.0–5.1V.
+- The supply was once set to 6.8V. If the self-test error changes or new ones appear, that may have damaged other chips too.
 
 ## Status
 Not yet tested on real hardware. Verify the reader against a known-good chip
