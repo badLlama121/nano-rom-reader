@@ -60,11 +60,18 @@ bundles come with a set of socket adapters, but you don't need them for
 - Run the self test (Tools menu). It checks the socket pins and voltages before you trust any reads.
 
 **2. Get the reference files ready**
-- From your MAME `marble` set, extract `136033.403` and `136033.404`.
-- Check the files aren't corrupted. Compare the SHA1 values from `mame -listroms marble` with:
+- `136033.403` and `136033.404` belong to MAME's **`marble2`** set (Marble Madness set 2), not the main `marble` set. They're in `marble2.zip`, or inside `marble.zip` if your ROM set is "merged".
+- Check the files, and later your dumps, against the checksums from MAME's [`atarisy1.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/atari/atarisy1.cpp):
+
+  | File | Size | CRC32 | SHA1 |
+  |---|---|---|---|
+  | `136033.403` | 32KB | `dafee7a2` | `6e4aa9721b5fd4385422c146a84a5e271124abcb` |
+  | `136033.404` | 32KB | `b59ffcf6` | `814d4c9d8112708abcab64a05ca62d3566ccc67e` |
+
   ```powershell
   Get-FileHash 136033.403 -Algorithm SHA1
   ```
+- **Confirm your cartridge is set 2:** the other program chips should be labelled 136033-**401** and **402**. Set 3 also uses a 403 but pairs it with a **204** instead of a 404, while sets 1 and 4 use eight smaller program chips.
 
 **3. Test the programmer on the good chip (136033-404)**
 - In Xgpro, select **AT27C256R @DIP28** (or any 27C256 @DIP28).

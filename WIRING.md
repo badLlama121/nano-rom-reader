@@ -105,8 +105,9 @@ Open `wiring-diagram.svg` in a browser and hover a wire to highlight it.
 6. Read and compare the suspect chip:
    `python read_rom.py COM5 read 403_dump.bin --mode 100 --compare 136033.403`
 
-The comparison file comes from your MAME `marble` ROM set (`136033.403` inside the zip).
-`mame -listroms marble` shows the expected CRC32/SHA1 if you'd rather compare checksums.
+The comparison files come from MAME's **`marble2`** ROM set (`marble2.zip`, or inside
+`marble.zip` if your set is merged). `mame -listroms marble2` shows the expected CRC32/SHA1,
+and the README lists them too. The 403 has SHA1 `6e4aa9721b5fd4385422c146a84a5e271124abcb`.
 
 ## Reading the result
 - **MATCH** → the chip is good. The problem is the cartridge socket, its pins, or a trace/buffer chip.
