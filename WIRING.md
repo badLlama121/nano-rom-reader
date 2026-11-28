@@ -3,6 +3,10 @@
 Reads 28-pin 32KB ROMs (27C256 EPROMs, 23256 mask ROMs) such as the
 Marble Madness **136033-403** chip, and checks the contents against the MAME file.
 
+![Wiring diagram](wiring-diagram.svg)
+
+Open `wiring-diagram.svg` in a browser and hover a wire to highlight it.
+
 ## Parts
 - Arduino Nano (clone is fine)
 - 2 × **74HC595** shift registers

@@ -10,6 +10,7 @@ chip with the standard 27C256 pinout.
 ## Files
 | File | What it is |
 |---|---|
+| [`wiring-diagram.svg`](wiring-diagram.svg) | Colour-coded wiring diagram (open in a browser, hover to highlight) |
 | [`WIRING.md`](WIRING.md) | Parts list, pinouts, wire-by-wire tables, how to read results |
 | [`rom_reader/rom_reader.ino`](rom_reader/rom_reader.ino) | Arduino Nano sketch |
 | [`read_rom.py`](read_rom.py) | PC script: probes enable levels, dumps the chip, compares to a reference file |

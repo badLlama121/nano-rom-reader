@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1120" width="1540" height="1120" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>
+  .chip{fill:#2b2d31;stroke:#111;stroke-width:1.5}
+  .board{fill:#1d4f91;stroke:#0f2f5c;stroke-width:2}
+  .pl{fill:#f2f2f2;font-size:12px}
+  .pn{fill:#9aa0a6;font-size:10px}
+  .ttl{fill:#fff;font-size:15px;font-weight:600}
+  .sub{fill:#c9d1d9;font-size:11px}
+  .halo{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+  .w path.c{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  .w:hover path.c{stroke-width:5}
+  .w:hover path.halo{stroke-width:9}
+  .note{fill:#333;font-size:13px}
+  .h1{fill:#111;font-size:22px;font-weight:700}
+</style>
+<rect width="1540" height="1120" fill="#fff"/>
+<text x="30" y="34" class="h1">Arduino Nano ROM reader — wiring (27C256 / 23256, e.g. 136033-403)</text>
+<text x="30" y="56" class="note">Hover a wire to highlight it. A dot where wires meet = joined; wires that just cross are not connected.</text>
+<rect x="110" y="250" width="220" height="500" rx="8" class="board"/>
+<rect x="190.0" y="228" width="60" height="34" rx="4" fill="#b8bcc2" stroke="#777"/>
+<text x="220.0" y="250" text-anchor="middle" font-size="11" fill="#333">USB</text>
+<text x="220.0" y="285" text-anchor="middle" class="ttl">Arduino Nano</text>
+<rect x="188.0" y="470" width="64" height="64" fill="#111" transform="rotate(45 220.0 502)"/>
+<text x="220.0" y="560" text-anchor="middle" class="sub">top view</text>
+<text x="150" y="304" class="pl" opacity="0.45">D13</text>
+<text x="290" y="304" text-anchor="end" class="pl" >D12</text>
+<text x="150" y="334" class="pl" opacity="0.45">3V3</text>
+<text x="290" y="334" text-anchor="end" class="pl" >D11</text>
+<text x="150" y="364" class="pl" opacity="0.45">REF</text>
+<text x="290" y="364" text-anchor="end" class="pl" >D10</text>
+<text x="150" y="394" class="pl" >A0</text>
+<text x="290" y="394" text-anchor="end" class="pl" >D9</text>
+<text x="150" y="424" class="pl" >A1</text>
+<text x="290" y="424" text-anchor="end" class="pl" >D8</text>
+<text x="150" y="454" class="pl" >A2</text>
+<text x="290" y="454" text-anchor="end" class="pl" >D7</text>
+<text x="150" y="484" class="pl" opacity="0.45">A3</text>
+<text x="290" y="484" text-anchor="end" class="pl" >D6</text>
+<text x="150" y="514" class="pl" opacity="0.45">A4</text>
+<text x="290" y="514" text-anchor="end" class="pl" >D5</text>
+<text x="150" y="544" class="pl" opacity="0.45">A5</text>
+<text x="290" y="544" text-anchor="end" class="pl" >D4</text>
+<text x="150" y="574" class="pl" opacity="0.45">A6</text>
+<text x="290" y="574" text-anchor="end" class="pl" >D3</text>
+<text x="150" y="604" class="pl" opacity="0.45">A7</text>
+<text x="290" y="604" text-anchor="end" class="pl" >D2</text>
+<text x="150" y="634" class="pl" >5V</text>
+<text x="290" y="634" text-anchor="end" class="pl" opacity="0.45">GND</text>
+<text x="150" y="664" class="pl" opacity="0.45">RST</text>
+<text x="290" y="664" text-anchor="end" class="pl" opacity="0.45">RST</text>
+<text x="150" y="694" class="pl" >GND</text>
+<text x="290" y="694" text-anchor="end" class="pl" opacity="0.45">RX0</text>
+<text x="150" y="724" class="pl" opacity="0.45">VIN</text>
+<text x="290" y="724" text-anchor="end" class="pl" opacity="0.45">TX1</text>
+<rect x="600" y="150" width="120" height="250" rx="4" class="chip"/>
+<path d="M650.0,400 a10,10 0 0,1 20,0" fill="#fff" stroke="#111"/>
+<text x="660.0" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#111">74HC595 #2</text>
+<text x="660.0" y="141" text-anchor="middle" font-size="11" fill="#555">high byte A8–A14 · notch down</text>
+<text x="605" y="174" class="pn">9</text><text x="620" y="174" class="pl">Q7'</text>
+<text x="715" y="174" text-anchor="end" class="pn">8</text><text x="702" y="174" text-anchor="end" class="pl">GND</text>
+<text x="605" y="204" class="pn">10</text><text x="620" y="204" class="pl">/SRCLR</text>
+<text x="715" y="204" text-anchor="end" class="pn">7</text><text x="702" y="204" text-anchor="end" class="pl">Q7</text>
+<text x="605" y="234" class="pn">11</text><text x="620" y="234" class="pl">SRCLK</text>
+<text x="715" y="234" text-anchor="end" class="pn">6</text><text x="702" y="234" text-anchor="end" class="pl">Q6</text>
+<text x="605" y="264" class="pn">12</text><text x="620" y="264" class="pl">RCLK</text>
+<text x="715" y="264" text-anchor="end" class="pn">5</text><text x="702" y="264" text-anchor="end" class="pl">Q5</text>
+<text x="605" y="294" class="pn">13</text><text x="620" y="294" class="pl">/OE</text>
+<text x="715" y="294" text-anchor="end" class="pn">4</text><text x="702" y="294" text-anchor="end" class="pl">Q4</text>
+<text x="605" y="324" class="pn">14</text><text x="620" y="324" class="pl">SER</text>
+<text x="715" y="324" text-anchor="end" class="pn">3</text><text x="702" y="324" text-anchor="end" class="pl">Q3</text>
+<text x="605" y="354" class="pn">15</text><text x="620" y="354" class="pl">Q0</text>
+<text x="715" y="354" text-anchor="end" class="pn">2</text><text x="702" y="354" text-anchor="end" class="pl">Q2</text>
+<text x="605" y="384" class="pn">16</text><text x="620" y="384" class="pl">VCC</text>
+<text x="715" y="384" text-anchor="end" class="pn">1</text><text x="702" y="384" text-anchor="end" class="pl">Q1</text>
+<rect x="600" y="510" width="120" height="250" rx="4" class="chip"/>
+<path d="M650.0,760 a10,10 0 0,1 20,0" fill="#fff" stroke="#111"/>
+<text x="660.0" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#111">74HC595 #1</text>
+<text x="660.0" y="501" text-anchor="middle" font-size="11" fill="#555">low byte A0–A7 · notch down</text>
+<text x="605" y="534" class="pn">9</text><text x="620" y="534" class="pl">Q7'</text>
+<text x="715" y="534" text-anchor="end" class="pn">8</text><text x="702" y="534" text-anchor="end" class="pl">GND</text>
+<text x="605" y="564" class="pn">10</text><text x="620" y="564" class="pl">/SRCLR</text>
+<text x="715" y="564" text-anchor="end" class="pn">7</text><text x="702" y="564" text-anchor="end" class="pl">Q7</text>
+<text x="605" y="594" class="pn">11</text><text x="620" y="594" class="pl">SRCLK</text>
+<text x="715" y="594" text-anchor="end" class="pn">6</text><text x="702" y="594" text-anchor="end" class="pl">Q6</text>
+<text x="605" y="624" class="pn">12</text><text x="620" y="624" class="pl">RCLK</text>
+<text x="715" y="624" text-anchor="end" class="pn">5</text><text x="702" y="624" text-anchor="end" class="pl">Q5</text>
+<text x="605" y="654" class="pn">13</text><text x="620" y="654" class="pl">/OE</text>
+<text x="715" y="654" text-anchor="end" class="pn">4</text><text x="702" y="654" text-anchor="end" class="pl">Q4</text>
+<text x="605" y="684" class="pn">14</text><text x="620" y="684" class="pl">SER</text>
+<text x="715" y="684" text-anchor="end" class="pn">3</text><text x="702" y="684" text-anchor="end" class="pl">Q3</text>
+<text x="605" y="714" class="pn">15</text><text x="620" y="714" class="pl">Q0</text>
+<text x="715" y="714" text-anchor="end" class="pn">2</text><text x="702" y="714" text-anchor="end" class="pl">Q2</text>
+<text x="605" y="744" class="pn">16</text><text x="620" y="744" class="pl">VCC</text>
+<text x="715" y="744" text-anchor="end" class="pn">1</text><text x="702" y="744" text-anchor="end" class="pl">Q1</text>
+<rect x="1060" y="478" width="160" height="434" rx="4" class="chip"/>
+<path d="M1128.0,478 a12,12 0 0,0 24,0" fill="#fff" stroke="#111"/>
+<text x="1140.0" y="450" text-anchor="middle" font-size="14" font-weight="700" fill="#111">ROM 27C256 / 23256</text>
+<text x="1140.0" y="466" text-anchor="middle" font-size="11" fill="#555">ZIF socket, notch up</text>
+<text x="1065" y="504" class="pn">1</text><text x="1084" y="504" class="pl">VPP</text>
+<text x="1215" y="504" text-anchor="end" class="pn">28</text><text x="1198" y="504" text-anchor="end" class="pl">VCC</text>
+<text x="1065" y="534" class="pn">2</text><text x="1084" y="534" class="pl">A12</text>
+<text x="1215" y="534" text-anchor="end" class="pn">27</text><text x="1198" y="534" text-anchor="end" class="pl">A14</text>
+<text x="1065" y="564" class="pn">3</text><text x="1084" y="564" class="pl">A7</text>
+<text x="1215" y="564" text-anchor="end" class="pn">26</text><text x="1198" y="564" text-anchor="end" class="pl">A13</text>
+<text x="1065" y="594" class="pn">4</text><text x="1084" y="594" class="pl">A6</text>
+<text x="1215" y="594" text-anchor="end" class="pn">25</text><text x="1198" y="594" text-anchor="end" class="pl">A8</text>
+<text x="1065" y="624" class="pn">5</text><text x="1084" y="624" class="pl">A5</text>
+<text x="1215" y="624" text-anchor="end" class="pn">24</text><text x="1198" y="624" text-anchor="end" class="pl">A9</text>
+<text x="1065" y="654" class="pn">6</text><text x="1084" y="654" class="pl">A4</text>
+<text x="1215" y="654" text-anchor="end" class="pn">23</text><text x="1198" y="654" text-anchor="end" class="pl">A11</text>
+<text x="1065" y="684" class="pn">7</text><text x="1084" y="684" class="pl">A3</text>
+<text x="1215" y="684" text-anchor="end" class="pn">22</text><text x="1198" y="684" text-anchor="end" class="pl">/OE</text>
+<text x="1065" y="714" class="pn">8</text><text x="1084" y="714" class="pl">A2</text>
+<text x="1215" y="714" text-anchor="end" class="pn">21</text><text x="1198" y="714" text-anchor="end" class="pl">A10</text>
+<text x="1065" y="744" class="pn">9</text><text x="1084" y="744" class="pl">A1</text>
+<text x="1215" y="744" text-anchor="end" class="pn">20</text><text x="1198" y="744" text-anchor="end" class="pl">/CE</text>
+<text x="1065" y="774" class="pn">10</text><text x="1084" y="774" class="pl">A0</text>
+<text x="1215" y="774" text-anchor="end" class="pn">19</text><text x="1198" y="774" text-anchor="end" class="pl">D7</text>
+<text x="1065" y="804" class="pn">11</text><text x="1084" y="804" class="pl">D0</text>
+<text x="1215" y="804" text-anchor="end" class="pn">18</text><text x="1198" y="804" text-anchor="end" class="pl">D6</text>
+<text x="1065" y="834" class="pn">12</text><text x="1084" y="834" class="pl">D1</text>
+<text x="1215" y="834" text-anchor="end" class="pn">17</text><text x="1198" y="834" text-anchor="end" class="pl">D5</text>
+<text x="1065" y="864" class="pn">13</text><text x="1084" y="864" class="pl">D2</text>
+<text x="1215" y="864" text-anchor="end" class="pn">16</text><text x="1198" y="864" text-anchor="end" class="pl">D4</text>
+<text x="1065" y="894" class="pn">14</text><text x="1084" y="894" class="pl">GND</text>
+<text x="1215" y="894" text-anchor="end" class="pn">15</text><text x="1198" y="894" text-anchor="end" class="pl">D3</text>
+<g class="w"><title>Nano D12 → 595 #2 pin 12 (RCLK)</title><path class="halo" d="M300,300 L520,300 L520,260 L600,260"/><path class="c" d="M300,300 L520,300 L520,260 L600,260" stroke="#2563eb"/></g>
+<g class="w"><title>Nano D12 → 595 #1 pin 12 (RCLK)</title><path class="halo" d="M520,300 L520,620 L600,620"/><path class="c" d="M520,300 L520,620 L600,620" stroke="#2563eb"/></g>
+<g class="w"><title>Nano D11 → 595 #2 pin 11 (SRCLK)</title><path class="halo" d="M300,330 L500,330 L500,230 L600,230"/><path class="c" d="M300,330 L500,330 L500,230 L600,230" stroke="#2563eb"/></g>
+<g class="w"><title>Nano D11 → 595 #1 pin 11 (SRCLK)</title><path class="halo" d="M500,330 L500,590 L600,590"/><path class="c" d="M500,330 L500,590 L600,590" stroke="#2563eb"/></g>
+<g class="w"><title>Nano D10 → 595 #1 pin 14 (SER)</title><path class="halo" d="M300,360 L480,360 L480,680 L600,680"/><path class="c" d="M300,360 L480,360 L480,680 L600,680" stroke="#2563eb"/></g>
+<g class="w"><title>595 #1 pin 9 (Q7') → 595 #2 pin 14 (SER)</title><path class="halo" d="M600,530 L552,530 L552,320 L600,320"/><path class="c" d="M600,530 L552,530 L552,320 L600,320" stroke="#2563eb"/></g>
+<g class="w"><title>595 #1 Q7 (pin 7) → ROM pin 3 (A7)</title><path class="halo" d="M720,560 L1060,560"/><path class="c" d="M720,560 L1060,560" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q6 (pin 6) → ROM pin 4 (A6)</title><path class="halo" d="M720,590 L1060,590"/><path class="c" d="M720,590 L1060,590" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q5 (pin 5) → ROM pin 5 (A5)</title><path class="halo" d="M720,620 L1060,620"/><path class="c" d="M720,620 L1060,620" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q4 (pin 4) → ROM pin 6 (A4)</title><path class="halo" d="M720,650 L1060,650"/><path class="c" d="M720,650 L1060,650" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q3 (pin 3) → ROM pin 7 (A3)</title><path class="halo" d="M720,680 L1060,680"/><path class="c" d="M720,680 L1060,680" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q2 (pin 2) → ROM pin 8 (A2)</title><path class="halo" d="M720,710 L1060,710"/><path class="c" d="M720,710 L1060,710" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q1 (pin 1) → ROM pin 9 (A1)</title><path class="halo" d="M720,740 L1060,740"/><path class="c" d="M720,740 L1060,740" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #1 Q0 (pin 15) → ROM pin 10 (A0)</title><path class="halo" d="M600,710 L572,710 L572,770 L1060,770"/><path class="c" d="M600,710 L572,710 L572,770 L1060,770" stroke="#7c3aed"/></g>
+<g class="w"><title>595 #2 Q6 (pin 6) → ROM pin 27 (A14)</title><path class="halo" d="M720,230 L1250,230 L1250,530 L1220,530"/><path class="c" d="M720,230 L1250,230 L1250,530 L1220,530" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q5 (pin 5) → ROM pin 26 (A13)</title><path class="halo" d="M720,260 L1268,260 L1268,560 L1220,560"/><path class="c" d="M720,260 L1268,260 L1268,560 L1220,560" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q0 (pin 15) → ROM pin 25 (A8)</title><path class="halo" d="M600,350 L572,350 L572,420 L1286,420 L1286,590 L1220,590"/><path class="c" d="M600,350 L572,350 L572,420 L1286,420 L1286,590 L1220,590" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q1 (pin 1) → ROM pin 24 (A9)</title><path class="halo" d="M720,380 L1304,380 L1304,620 L1220,620"/><path class="c" d="M720,380 L1304,380 L1304,620 L1220,620" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q3 (pin 3) → ROM pin 23 (A11)</title><path class="halo" d="M720,320 L1322,320 L1322,650 L1220,650"/><path class="c" d="M720,320 L1322,320 L1322,650 L1220,650" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q2 (pin 2) → ROM pin 21 (A10)</title><path class="halo" d="M720,350 L1340,350 L1340,710 L1220,710"/><path class="c" d="M720,350 L1340,350 L1340,710 L1220,710" stroke="#0e8fa8"/></g>
+<g class="w"><title>595 #2 Q4 (pin 4) → ROM pin 2 (A12)</title><path class="halo" d="M720,290 L1020,290 L1020,530 L1060,530"/><path class="c" d="M720,290 L1020,290 L1020,530 L1060,530" stroke="#0e8fa8"/></g>
+<g class="w"><title>Nano A2 → ROM pin 1 (VPP / select)</title><path class="halo" d="M140,450 L70,450 L70,78 L1040,78 L1040,500 L1060,500"/><path class="c" d="M140,450 L70,450 L70,78 L1040,78 L1040,500 L1060,500" stroke="#e8590c"/></g>
+<g class="w"><title>Nano A1 → ROM pin 22 (/OE)</title><path class="halo" d="M140,420 L85,420 L85,92 L1483,92 L1483,680 L1220,680"/><path class="c" d="M140,420 L85,420 L85,92 L1483,92 L1483,680 L1220,680" stroke="#e8590c"/></g>
+<g class="w"><title>Nano A0 → ROM pin 20 (/CE)</title><path class="halo" d="M140,390 L100,390 L100,106 L1465,106 L1465,740 L1220,740"/><path class="c" d="M140,390 L100,390 L100,106 L1465,106 L1465,740 L1220,740" stroke="#e8590c"/></g>
+<g class="w"><title>Nano D2 → ROM pin 11 (D0)</title><path class="halo" d="M300,600 L432,600 L432,800 L1060,800"/><path class="c" d="M300,600 L432,600 L432,800 L1060,800" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D3 → ROM pin 12 (D1)</title><path class="halo" d="M300,570 L416,570 L416,830 L1060,830"/><path class="c" d="M300,570 L416,570 L416,830 L1060,830" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D4 → ROM pin 13 (D2)</title><path class="halo" d="M300,540 L400,540 L400,860 L1060,860"/><path class="c" d="M300,540 L400,540 L400,860 L1060,860" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D5 → ROM pin 15 (D3)</title><path class="halo" d="M300,510 L316,510 L316,1014 L1437,1014 L1437,890 L1220,890"/><path class="c" d="M300,510 L316,510 L316,1014 L1437,1014 L1437,890 L1220,890" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D6 → ROM pin 16 (D4)</title><path class="halo" d="M300,480 L332,480 L332,998 L1419,998 L1419,860 L1220,860"/><path class="c" d="M300,480 L332,480 L332,998 L1419,998 L1419,860 L1220,860" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D7 → ROM pin 17 (D5)</title><path class="halo" d="M300,450 L348,450 L348,982 L1401,982 L1401,830 L1220,830"/><path class="c" d="M300,450 L348,450 L348,982 L1401,982 L1401,830 L1220,830" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D8 → ROM pin 18 (D6)</title><path class="halo" d="M300,420 L364,420 L364,966 L1383,966 L1383,800 L1220,800"/><path class="c" d="M300,420 L364,420 L364,966 L1383,966 L1383,800 L1220,800" stroke="#1f9d55"/></g>
+<g class="w"><title>Nano D9 → ROM pin 19 (D7)</title><path class="halo" d="M300,390 L380,390 L380,950 L1365,950 L1365,770 L1220,770"/><path class="c" d="M300,390 L380,390 L380,950 L1365,950 L1365,770 L1220,770" stroke="#1f9d55"/></g>
+<circle cx="520" cy="300" r="5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<circle cx="500" cy="330" r="5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<line x1="140" y1="630" x2="132" y2="630" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="128" cy="630" r="4.5" fill="#d62828"/>
+<line x1="140" y1="690" x2="132" y2="690" stroke="#111" stroke-width="2.2"/>
+<line x1="130" y1="683" x2="130" y2="697" stroke="#111" stroke-width="2"/>
+<line x1="127" y1="685.5" x2="127" y2="694.5" stroke="#111" stroke-width="2"/>
+<line x1="124" y1="688" x2="124" y2="692" stroke="#111" stroke-width="2"/>
+<line x1="600" y1="200" x2="592" y2="200" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="588" cy="200" r="4.5" fill="#d62828"/>
+<line x1="600" y1="290" x2="592" y2="290" stroke="#111" stroke-width="2.2"/>
+<line x1="590" y1="283" x2="590" y2="297" stroke="#111" stroke-width="2"/>
+<line x1="587" y1="285.5" x2="587" y2="294.5" stroke="#111" stroke-width="2"/>
+<line x1="584" y1="288" x2="584" y2="292" stroke="#111" stroke-width="2"/>
+<line x1="600" y1="380" x2="592" y2="380" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="588" cy="380" r="4.5" fill="#d62828"/>
+<line x1="720" y1="170" x2="728" y2="170" stroke="#111" stroke-width="2.2"/>
+<line x1="730" y1="163" x2="730" y2="177" stroke="#111" stroke-width="2"/>
+<line x1="733" y1="165.5" x2="733" y2="174.5" stroke="#111" stroke-width="2"/>
+<line x1="736" y1="168" x2="736" y2="172" stroke="#111" stroke-width="2"/>
+<line x1="600" y1="560" x2="592" y2="560" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="588" cy="560" r="4.5" fill="#d62828"/>
+<line x1="600" y1="650" x2="592" y2="650" stroke="#111" stroke-width="2.2"/>
+<line x1="590" y1="643" x2="590" y2="657" stroke="#111" stroke-width="2"/>
+<line x1="587" y1="645.5" x2="587" y2="654.5" stroke="#111" stroke-width="2"/>
+<line x1="584" y1="648" x2="584" y2="652" stroke="#111" stroke-width="2"/>
+<line x1="600" y1="740" x2="592" y2="740" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="588" cy="740" r="4.5" fill="#d62828"/>
+<line x1="720" y1="530" x2="728" y2="530" stroke="#111" stroke-width="2.2"/>
+<line x1="730" y1="523" x2="730" y2="537" stroke="#111" stroke-width="2"/>
+<line x1="733" y1="525.5" x2="733" y2="534.5" stroke="#111" stroke-width="2"/>
+<line x1="736" y1="528" x2="736" y2="532" stroke="#111" stroke-width="2"/>
+<line x1="1220" y1="500" x2="1228" y2="500" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="1232" cy="500" r="4.5" fill="#d62828"/>
+<line x1="1060" y1="890" x2="1052" y2="890" stroke="#111" stroke-width="2.2"/>
+<line x1="1050" y1="883" x2="1050" y2="897" stroke="#111" stroke-width="2"/>
+<line x1="1047" y1="885.5" x2="1047" y2="894.5" stroke="#111" stroke-width="2"/>
+<line x1="1044" y1="888" x2="1044" y2="892" stroke="#111" stroke-width="2"/>
+<circle cx="300" cy="300" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="260" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="620" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="330" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="230" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="590" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="360" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="680" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="530" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="320" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="560" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="560" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="590" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="590" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="620" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="620" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="650" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="650" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="680" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="680" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="710" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="710" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="740" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="740" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="710" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="770" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="230" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="530" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="260" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="560" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="350" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="590" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="380" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="620" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="320" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="650" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="350" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="710" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="290" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="530" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="140" cy="450" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="500" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="140" cy="420" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="680" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="140" cy="390" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="740" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="600" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="800" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="570" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="830" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="540" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="860" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="510" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="890" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="480" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="860" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="450" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="830" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="420" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="800" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="300" cy="390" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="770" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="140" cy="630" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="140" cy="690" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="200" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="290" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="380" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="560" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="650" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="600" cy="740" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="170" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="720" cy="530" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1220" cy="500" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<circle cx="1060" cy="890" r="4" fill="#c9a227" stroke="#6b5310" stroke-width="1"/>
+<text x="728" y="204" font-size="10" fill="#999">n/c</text>
+<line x1="30" y1="1050" x2="58" y2="1050" stroke="#1f9d55" stroke-width="4"/>
+<text x="66" y="1054" class="note">Data D0–D7 (Nano D2–D9)</text>
+<line x1="257.6" y1="1050" x2="285.6" y2="1050" stroke="#7c3aed" stroke-width="4"/>
+<text x="293.6" y="1054" class="note">Address A0–A7 (595 #1)</text>
+<line x1="478.0" y1="1050" x2="506.0" y2="1050" stroke="#0e8fa8" stroke-width="4"/>
+<text x="514.0" y="1054" class="note">Address A8–A14 (595 #2)</text>
+<line x1="705.6" y1="1050" x2="733.6" y2="1050" stroke="#e8590c" stroke-width="4"/>
+<text x="741.6" y="1054" class="note">Control /CE, /OE, pin 1</text>
+<line x1="933.2" y1="1050" x2="961.2" y2="1050" stroke="#2563eb" stroke-width="4"/>
+<text x="969.2" y="1054" class="note">Shift register SER / SRCLK / RCLK</text>
+<circle cx="38" cy="1084" r="5" fill="#d62828"/><text x="50" y="1088" class="note">= +5V rail (Nano 5V)</text>
+<line x1="220" y1="1077" x2="220" y2="1091" stroke="#111" stroke-width="2"/>
+<line x1="223" y1="1079.5" x2="223" y2="1088.5" stroke="#111" stroke-width="2"/>
+<line x1="226" y1="1082" x2="226" y2="1086" stroke="#111" stroke-width="2"/>
+<text x="236" y="1088" class="note">= GND rail (Nano GND)</text>
+<text x="420" y="1088" class="note">Add a 0.1µF cap across VCC/GND at each chip. Insert/remove the ROM with USB unplugged only.</text>
+</svg>
