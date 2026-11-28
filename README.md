@@ -65,13 +65,21 @@ bundles come with a set of socket adapters, but you don't need them for
 
   | File | Size | CRC32 | SHA1 |
   |---|---|---|---|
+  | `136033.401` | 32KB | `ecfc25a2` | `45d98bea8d6bed5ecdcde1049c3a3f6e0fa6ee4c` |
+  | `136033.402` | 32KB | `7ce9bf53` | `0a5761d4856cd055e8a58b36276945e06c01d08d` |
   | `136033.403` | 32KB | `dafee7a2` | `6e4aa9721b5fd4385422c146a84a5e271124abcb` |
   | `136033.404` | 32KB | `b59ffcf6` | `814d4c9d8112708abcab64a05ca62d3566ccc67e` |
+
+  These are the four set 2 program chips. While the programmer is out, back
+  up all four in the order **404, 401, 402, 403**. The first three passed the
+  self-test, so if they match, the programmer is reading correctly before you
+  get to the suspect 403. The 403 holds the even (upper) bytes at 0x20000,
+  which is why the self-test reports `ROM at 020000 error U`.
 
   ```powershell
   Get-FileHash 136033.403 -Algorithm SHA1
   ```
-- **Confirm your cartridge is set 2:** the other program chips should be labelled 136033-**401** and **402**. Set 3 also uses a 403 but pairs it with a **204** instead of a 404, while sets 1 and 4 use eight smaller program chips.
+- **Confirm your cartridge is set 2** (this one is: it has 401 and 402): the other program chips should be labelled 136033-**401** and **402**. Set 3 also uses a 403 but pairs it with a **204** instead of a 404, while sets 1 and 4 use eight smaller program chips.
 
 **3. Test the programmer on the good chip (136033-404)**
 - In Xgpro, select **AT27C256R @DIP28** (or any 27C256 @DIP28).
