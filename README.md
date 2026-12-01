@@ -123,13 +123,51 @@ tries every enable combination.
 Findings from photos of the board:
 - All four program chips are original VTI **23256** mask ROMs (1985), in sockets. Upper row: **401** (10K), **403** (20K, beside C42). Lower row: **402** (10K), **404** (20K).
 - **OP1** and **OP2** are 2-pin jumper blocks marked **256 / 128**, which select 32KB or 16KB chips. Both should be on **256** for these chips.
-- **The OP2 jumper (beside the 403) is cracked, chipped and tilted**, with pins showing underneath. OP1 (beside the 401, which passes the self-test) sits flat and intact. A poorly seated OP2 could leave the 403's top address line floating, which would look exactly like a bad chip.
+- **The OP2 jumper (beside the 403) is cracked, chipped and tilted**, with pins showing underneath. OP1 (beside the 401) sits flat and intact. A poorly seated OP2 could leave the 403's top address line floating, which would look exactly like a bad chip.
 
 **Try this before replacing the chip** (machine off):
 1. Note which pins the OP2 jumpers are on (they should match OP1), then pull them.
 2. Straighten any bent header pins gently, and fit new 2.54mm jumpers, pressed fully down.
 3. Pull the 403, clean its legs and the socket with contact cleaner, and reseat it with the notch the same way.
 4. Check 5V at the board, then run the self-test. If `ROM at 020000 error U` is gone, the chip was fine.
+
+### Results so far (T48 + Xgpro)
+- **402, 403 and 404 read as exact matches** for MAME's `marble2` SHA1s. The 403's data is intact.
+- **The 401** fails Xgpro's Pin Detect on **pin 7** (A3), and a forced read doesn't match. Clean leg 7 and re-read it with Pin Detect passing before drawing any conclusion.
+- **OP2 continuity:** 403 pin 27 beeps steadily to 401 pin 27 (unpowered), so OP2 does carry A14 to the 403.
+
+### Troubleshooting: "no cartridge" plus ROM errors
+The self-test shows **many** errors after `ROM at 020000 error U`, together
+with a **"no cartridge"** error, and the game **worked until recently**. With
+good chip data, that points to the main board **not seeing the cartridge at
+all**, not a bad ROM. If the main board can't read the cartridge, every ROM
+check fails, and 020000 was probably just the first one shown. (Exactly how
+the System 1 BIOS decides "no cartridge" isn't confirmed. It may read a value
+from the cartridge's ROMs, or use a "cartridge present" pin on the edge
+connector.)
+
+Most likely first:
+
+| # | Possible cause | Why it fits | How to check |
+|---|---|---|---|
+| 1 | **Cartridge not making contact in its slot** | The most common cause of a sudden "no cartridge", and it would knock out every ROM at once. | Clean the gold fingers with isopropyl alcohol (or a pencil eraser if tarnished). Inspect the main board's slot contacts for bent, burnt or sunken springs. Seat the cartridge firmly and straight. |
+| 2 | **Cracked solder joints on the main board's cartridge connector** | Inserting and removing cartridges stresses them; a cracked joint works for years, then suddenly doesn't. | Inspect the connector's joints on the back of the main board with a bright light and magnifier. With it running, gently flex the cartridge or press on the connector and watch whether the errors change. |
+| 3 | **No power reaching the cartridge** | Dead 5V or ground pins, or a failed regulator on the cartridge, make the whole cartridge disappear. | **Decisive test:** with the cartridge in and running, measure the 403's **pin 28 (+5V) to pin 14 (GND)**. About 5V clears it; 0V or low means you've found it. Also read the part number on **VR1A** and measure the outputs of VR1A and VR1B (LM7905, −5V). |
+| 4 | **Low or noisy 5V at the board** | The supply may have been turned up to 6.8V because the board was already acting up. At 5.0V it may now get well under 5V. | Measure 5V at the supply, the main board and the cartridge while running. Then set the meter to **AC volts** on the 5V rail: a few millivolts to tens of millivolts is fine; hundreds means the supply is failing. |
+| 5 | **Damaged main-board bus buffer or decoder chips** | They sit between the processor and the cartridge slot. The 6.8V was near their 7V limit. If one died, the cartridge disappears even though it's fine. | Needs the System 1 schematic and a logic probe or oscilloscope. Do this only after #1–4. |
+| 6 | **Damaged chips on the cartridge side** | Same idea, for buffer, decoder or other logic on the cartridge. | Try another System 1 cartridge in this main board. Works means the fault is on this cartridge; same errors means the main board. |
+| 7 | **Slapstic security chip** | It controls part of the cartridge's ROM space and might affect how the BIOS sees the cartridge. Least certain. | Check it's fully seated, with no bent legs. Don't pull it to experiment. |
+| 8 | **Changes made while reading the chips** | Didn't cause the original errors, but would add new ones. | Before powering up: all four notches face the same way as before, no legs folded under, each chip in its own socket. |
+
+**Questions that narrow it down fast**
+- What happened just before it stopped working: moved, cleaned, cartridge pulled? Did it stop suddenly, or get flaky first?
+- Who set the supply to 6.8V, and why? Was it that high while the game still worked?
+- Does the self-test show the same errors on every power-up? Errors that change point to contacts or power.
+- Do the ROM errors include both **U** and **L**? Both means the whole cartridge is unreadable.
+- Record a **phone video** of the whole self-test, since the errors flash by.
+
+**Suggested order:** #8, then #3, then #1 and #4, then #2, then #6, then #5.
+#1–4 only need a meter, contact cleaner and a bright light.
 
 ### Parts
 | Part | What to order | Where |
